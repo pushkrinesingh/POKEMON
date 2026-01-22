@@ -2,6 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
 
 .bg {
@@ -33,7 +34,7 @@ input {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 20px;
-  padding: 20px 0;
+  padding: 20px;
 }
 
 .card {
@@ -46,7 +47,7 @@ input {
   perspective: 1000px;
   transition: all 0.4s ease;
 }
-.card:hover{
+.card:hover {
   transform: translateY(-12px);
 }
 .bothcard {
@@ -77,16 +78,15 @@ input {
   color: white;
   letter-spacing: 1px;
   text-transform: capitalize;
+  font-size: 20px;
 }
 
 .frontcard img {
-  width: 120px;
-  height: 120px;
+  width: 130px;
+  height: 130px;
   margin-bottom: 10px;
   transition: transform 0.4s ease;
 }
-
-
 
 .backcard {
   color: white;

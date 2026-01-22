@@ -1,8 +1,11 @@
 let container = document.querySelector(".container");
 let loadmorebtn = document.querySelector(".loadmore");
+let input = document.querySelector("input");
 
 let offset = 0;
 let limit = 20;
+
+let pokemonarr = [];
 
 async function FetchUrl() {
   try {
@@ -10,56 +13,70 @@ async function FetchUrl() {
       `https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`,
     );
     let data = await response.json();
-    DisplayPokemon(data);
-    console.log(data);
+    FetchDetails(data.results);
   } catch (error) {
     console.log(error);
   }
 }
 FetchUrl();
 
-async function DisplayPokemon(data) {
+async function FetchDetails(result) {
   try {
-    for (let item of data.results) {
+    for (let item of result) {
       let api = await fetch(item.url);
-      let pokemondetails = await api.json();
-      console.log(pokemondetails);
-
-      let card = document.createElement("div");
-      card.classList.add("card");
-
-      let name = document.createElement("h1");
-      name.classList.add("names");
-      name.innerHTML = item.name;
-
-      let image = document.createElement("img");
-      image.src = pokemondetails.sprites.other.dream_world.front_default;
-
-      let frontcard = document.createElement("div");
-      frontcard.classList.add("frontcard");
-      frontcard.append(image, name);
-
-      let backcard = document.createElement("div");
-      backcard.classList.add("backcard");
-
-      backcard.innerHTML = `<p>Height: ${pokemondetails.height}<p/>
-      <p>Weight : ${pokemondetails.weight}KG</p>
-      <p>Abilities : ${pokemondetails.abilities[0].ability.name}</p>
-      <p> Moves : ${pokemondetails.moves[0].move.name}</p>
-      <p> Types : ${pokemondetails.types[0].type.name}</p>`;
-
-      let bothcard = document.createElement("div");
-      bothcard.classList.add("bothcard");
-
-      bothcard.append(frontcard, backcard);
-      card.append(bothcard);
-      container.append(card);
+      let details = await api.json();
+      pokemonarr.push(details);
+      CreateCard(details);
     }
   } catch (error) {
     console.log(error);
   }
 }
+function CreateCard(details) {
+  let card = document.createElement("div");
+  card.classList.add("card");
+
+  let frontcard = document.createElement("div");
+  frontcard.classList.add("frontcard");
+
+  let backcard = document.createElement("div");
+  backcard.classList.add("backcard");
+
+  let bothcard = document.createElement("div");
+  bothcard.classList.add("bothcard");
+
+  let name = document.createElement("h1");
+  name.innerHTML = details.name;
+
+  let image = document.createElement("img");
+  image.src = details.sprites.other.dream_world.front_default;
+
+  backcard.innerHTML = `
+  <p>Height : ${details.height}</p>
+  <p>Weight : ${details.weight}KG</p>
+  <p>Abilities : ${details.abilities[0].ability.name}</p>
+  <p> Moves : ${details.moves[0].move.name}</p>
+  <p> Types : ${details.types[0].type.name}</p>
+  `;
+
+  frontcard.append(image, name);
+  bothcard.append(frontcard, backcard);
+  card.append(bothcard);
+  container.append(card);
+}
+
 loadmorebtn.addEventListener("click", () => {
-  offset += 20;
+  offset += limit;
   FetchUrl();
+});
+input.addEventListener("keyup", (e) => {
+  let value=e.target.value.toLowerCase();
+
+
+  container.innerHTML = "";
+  let filteredpokemon = pokemonarr.filter((pok) =>
+    pok.name.includes(value),
+  );
+  filteredpokemon.forEach(CreateCard);
+
 });
