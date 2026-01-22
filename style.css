@@ -1,75 +1,114 @@
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-.bg{
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
-}
-input{
 
+.bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+input {
   display: block;
   margin: 30px auto;
-  padding: 14px 18px;
+  padding: 18px;
   width: 420px;
   border-radius: 30px;
   border: none;
   outline: none;
   font-size: 16px;
-  background: rgba(255, 255, 255, 0.212);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
 }
 
 .container {
   width: 90%;
   margin: auto;
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 20px;
   padding: 20px 0;
-  
 }
 
 .card {
   background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
   border-radius: 18px;
   padding: 20px;
   text-align: center;
   cursor: pointer;
-  transition: transform 0.4s ease;
+  perspective: 1000px;
+  transition: all 0.4s ease;
+}
+.card:hover{
+  transform: scale(1.1);
+}
+.bothcard {
+  position: relative;
+  height: 250px;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+.bothcard:hover {
+  transform: scale(1.05);
 }
 
-.card:hover {
-  transform: translateY(-10px) scale(1.05);
+.card:hover .bothcard {
+  transform: rotateY(180deg);
 }
 
+.frontcard,
+.backcard {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition:all 0.4s ease;
 
-.card h1 {
-  text-transform: capitalize;
+}
+.frontcard:hover {
+  transform: scale(1.2) translateY(14px);
+}
+
+.frontcard h1 {
   color: white;
   letter-spacing: 1px;
+  text-transform: capitalize;
 }
 
-.card img {
-  width: 150px;
-  height: 150px;
+.frontcard img {
+  width: 120px;
+  height: 120px;
   margin-bottom: 10px;
   transition: transform 0.4s ease;
-} 
-.card img:hover{
-    transform: scale(1.1);
+}
+
+
+
+.backcard {
+  color: white;
+  font-size: 18px;
+  gap: 5px;
+  transform: rotateY(180deg);
 }
 
 .loadmore {
-  display: block;
-  margin: 30px auto 50px;
+  position: absolute;
+  position: fixed;
+  right: 0;
+  z-index: 1;
+  bottom: 20px;
   padding: 12px 30px;
   border-radius: 30px;
   border: none;
@@ -77,9 +116,10 @@ input{
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.4s;
+  transition: transform 0.3s ease;
 }
 
 .loadmore:hover {
   transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(0, 238, 255, 0.5);
 }
