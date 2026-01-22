@@ -47,17 +47,14 @@ input {
   transition: all 0.4s ease;
 }
 .card:hover{
-  transform: scale(1.1);
+  transform: translateY(-12px);
 }
 .bothcard {
   position: relative;
   height: 250px;
   width: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.8s;
-}
-.bothcard:hover {
-  transform: scale(1.05);
+  transition: transform 0.8s ease;
 }
 
 .card:hover .bothcard {
@@ -74,11 +71,6 @@ input {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition:all 0.4s ease;
-
-}
-.frontcard:hover {
-  transform: scale(1.2) translateY(14px);
 }
 
 .frontcard h1 {
