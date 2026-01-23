@@ -42,7 +42,7 @@ select {
   cursor: pointer;
 }
 option{
-  background: rgba(186, 146, 66, 0.92);
+  background: rgb(214, 128, 24);
 }
 input:focus,
 select:focus {
