@@ -23,17 +23,21 @@ async function FetchUrl() {
 FetchUrl();
 
 async function FetchDetails(result) {
-  try {
-    for (let item of result) {
-      let api = await fetch(item.url);
-      let details = await api.json();
-      console.log(details);
-      pokemonarr.push(details);
-      CreateCard(details);
+  let promises = result.map((item) =>
+    fetch(item.url).then((response) => response.json()),
+  );
+  
+  let promisedetails = await Promise.allSettled(promises);
+  console.log(promisedetails);
+
+  promisedetails.forEach((info) => {
+    if (info.status === "fulfilled") {
+      pokemonarr.push(info.value);
+      CreateCard(info.value);
+    } else {
+      console.log("error");
     }
-  } catch (error) {
-    console.log(error);
-  }
+  });
 }
 function CreateCard(details) {
   let card = document.createElement("div");
@@ -76,7 +80,7 @@ loadmorebtn.addEventListener("click", () => {
 function applyFilters() {
   let searchValue = input.value.toLowerCase();
   let selectedType = typeFilter.value;
-  
+
   container.innerHTML = "";
   let filtered = pokemonarr.filter((pokemon) => {
     let matchName = pokemon.name.includes(searchValue);
@@ -87,11 +91,10 @@ function applyFilters() {
 
     return matchName && matchType;
   });
-  if (filtered.length>0) {
-    
+  if (filtered.length > 0) {
     filtered.forEach(CreateCard);
   } else {
-    container.innerHTML=`<h1 class="error"> Error : No Pokemon Found </h1>`
+    container.innerHTML = `<h1 class="error"> Error : No Pokemon Found </h1>`;
   }
 }
 input.addEventListener("keyup", applyFilters);
