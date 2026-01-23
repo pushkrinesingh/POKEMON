@@ -14,6 +14,7 @@ async function FetchUrl() {
       `https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`,
     );
     let data = await response.json();
+    console.log(data);
     FetchDetails(data.results);
   } catch (error) {
     console.log(error);
@@ -26,6 +27,7 @@ async function FetchDetails(result) {
     for (let item of result) {
       let api = await fetch(item.url);
       let details = await api.json();
+      console.log(details);
       pokemonarr.push(details);
       CreateCard(details);
     }
