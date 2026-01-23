@@ -63,6 +63,7 @@ function CreateCard(details) {
   bothcard.append(frontcard, backcard);
   card.append(bothcard);
   container.append(card);
+
 }
 
 loadmorebtn.addEventListener("click", () => {
@@ -80,3 +81,4 @@ input.addEventListener("keyup", (e) => {
   filteredpokemon.forEach(CreateCard);
 
 });
+
