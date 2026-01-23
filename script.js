@@ -87,7 +87,12 @@ function applyFilters() {
 
     return matchName && matchType;
   });
-  filtered.forEach(CreateCard);
+  if (filtered.length>0) {
+    
+    filtered.forEach(CreateCard);
+  } else {
+    container.innerHTML=`<h1 class="error"> Error : No Pokemon Found </h1>`
+  }
 }
 input.addEventListener("keyup", applyFilters);
 typeFilter.addEventListener("change", applyFilters);

@@ -163,7 +163,9 @@ select:focus {
   transform: scale(1.05);
   box-shadow: 0 10px 30px rgba(0, 238, 255, 0.5);
 }
-
+.error{
+  color: white;
+}
 @media (max-width: 768px) {
   input {
     width: 90%;
