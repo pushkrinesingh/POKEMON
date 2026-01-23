@@ -1,6 +1,7 @@
 let container = document.querySelector(".container");
 let loadmorebtn = document.querySelector(".loadmore");
 let input = document.querySelector("input");
+let typeFilter = document.querySelector("select");
 
 let offset = 0;
 let limit = 20;
@@ -63,22 +64,28 @@ function CreateCard(details) {
   bothcard.append(frontcard, backcard);
   card.append(bothcard);
   container.append(card);
-
 }
 
 loadmorebtn.addEventListener("click", () => {
   offset += limit;
   FetchUrl();
 });
-input.addEventListener("keyup", (e) => {
-  let value=e.target.value.toLowerCase();
 
-
+function applyFilters() {
+  let searchValue = input.value.toLowerCase();
+  let selectedType = typeFilter.value;
+  
   container.innerHTML = "";
-  let filteredpokemon = pokemonarr.filter((pok) =>
-    pok.name.includes(value),
-  );
-  filteredpokemon.forEach(CreateCard);
+  let filtered = pokemonarr.filter((pokemon) => {
+    let matchName = pokemon.name.includes(searchValue);
 
-});
+    let matchType =
+      selectedType === "all" ||
+      pokemon.types.some((t) => t.type.name === selectedType);
 
+    return matchName && matchType;
+  });
+  filtered.forEach(CreateCard);
+}
+input.addEventListener("keyup", applyFilters);
+typeFilter.addEventListener("change", applyFilters);
