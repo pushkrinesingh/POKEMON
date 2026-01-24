@@ -43,6 +43,7 @@ async function FetchDetails(result) {
   });
 
   container.append(fragment);
+  applyFilters();
 }
 function CreateCard(details) {
   let card = document.createElement("div");
