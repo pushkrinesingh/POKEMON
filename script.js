@@ -30,6 +30,7 @@ async function FetchDetails(result) {
       console.log(details);
       pokemonarr.push(details);
       CreateCard(details);
+      applyFilters();
     }
   } catch (error) {
     console.log(error);
